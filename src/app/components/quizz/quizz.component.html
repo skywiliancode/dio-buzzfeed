@@ -1,0 +1,29 @@
+<div class="quizz__container">
+
+  <div class="quizz__logo">
+    <img src="images/logo.png" alt="Logo BuzzFeed">
+    <h3>{{title}}</h3>
+  </div>
+  @if(!finished){
+    <div class="quizz__questions">
+      <h3>{{questionSelected.question}}</h3>
+    </div>
+  }
+
+  @if(!finished){
+    <div class="quizz__options">
+      @for(option of questionSelected.options; track option.id;){
+        <button class="btn-option" (click)="playerChoose(option.alias)">{{option.name}}</button>
+      }
+    </div>
+
+  }
+
+  @if (finished) {
+    <div class="quizz__results">
+      <h3>O Seu resultado é:</h3>
+      <p>{{answerSelected}}</p>
+    </div>
+  }
+
+</div>
